@@ -96,7 +96,7 @@
     s6Intro?.classList.toggle('is-visible', s6Revealed >= 1);
     s6LinearBlock?.classList.toggle('is-visible', s6Revealed >= 2);
     if (s6LinearComp) {
-      const nextText = s6Revealed >= 3 ? 'O(max(bowls) × n)' : 'O(???)';
+      const nextText = s6Revealed >= 3 ? 'O(max(piles) × n)' : 'O(???)';
       if (s6LinearComp.textContent !== nextText) {
         s6LinearComp.textContent = nextText;
         s6LinearComp.classList.remove('pop');
@@ -125,8 +125,8 @@
       low, high, mid: null, mins: null,
       lines: [
         concise
-          ? { cls: '', html: `<code>bowls = [${bowls.join(', ')}]</code>, <code>m = ${limit}</code> &nbsp;|&nbsp; range: <code>[1, ${maxK}]</code>` }
-          : { cls: '', html: `We want the slowest speed in <code>[1, ${maxK}]</code> so Simran finishes <code>[${bowls.join(', ')}]</code> within <strong>${limit} minutes</strong>.` }
+          ? { cls: '', html: `<code>piles = [${bowls.join(', ')}]</code>, <code>m = ${limit}</code> &nbsp;|&nbsp; range: <code>[1, ${maxK}]</code>` }
+          : { cls: '', html: `We want the slowest speed in <code>[1, ${maxK}]</code> so Koko finishes <code>[${bowls.join(', ')}]</code> within <strong>${limit} minutes</strong>.` }
       ]
     });
 
@@ -179,7 +179,7 @@
         };
         const line2 = {
           cls: ok ? 'time-good' : 'time-bad',
-          html: `<strong>Time taken if Simran eats at this speed:</strong> <strong>${mins} minutes</strong> &mdash; compared to <strong>${limit} minutes</strong> (${ok ? `&le; ${limit}, finishes in time!` : `&gt; ${limit}, too slow!`})`
+          html: `<strong>Time taken if Koko eats at this speed:</strong> <strong>${mins} minutes</strong> &mdash; compared to <strong>${limit} minutes</strong> (${ok ? `&le; ${limit}, finishes in time!` : `&gt; ${limit}, too slow!`})`
         };
         const line3 = {
           cls: 'question-line',
@@ -229,7 +229,7 @@
         lines: [
           { cls: '', html: `<code>low</code> and <code>high</code> are now the same: <code>low = ${low}</code>, <code>high = ${high}</code>!` },
           { cls: 'now-what-line', html: `Now what?` },
-          { cls: 'answer-line', html: `You found the answer! Simran&rsquo;s minimum speed is k = ${low} gulab jaamuns/min.` }
+          { cls: 'answer-line', html: `You found the answer! Koko&rsquo;s minimum speed is k = ${low} bananas/min.` }
         ]
       });
     }
@@ -565,8 +565,8 @@
 
     simVerdictEl.className = `verdict-banner reveal-sim ${isValid ? 'good' : 'bad'}`;
     simVerdictEl.innerHTML = isValid
-      ? `<span>&#10004; <strong>Works!</strong> At <code>k = ${simK}</code> jaamuns/min, Simran finishes in <strong>${totalMins} minutes</strong> (&le; ${simLimit} min limit).</span><span>Can she go even slower?</span>`
-      : `<span>&#10008; <strong>Too Slow!</strong> At <code>k = ${simK}</code> jaamuns/min, Simran needs <strong>${totalMins} minutes</strong> (&gt; ${simLimit} min limit).</span><span>She needs a faster speed!</span>`;
+      ? `<span>&#10004; <strong>Works!</strong> At <code>k = ${simK}</code> bananas/min, Koko finishes in <strong>${totalMins} minutes</strong> (&le; ${simLimit} min limit).</span><span>Can she go even slower?</span>`
+      : `<span>&#10008; <strong>Too Slow!</strong> At <code>k = ${simK}</code> bananas/min, Koko needs <strong>${totalMins} minutes</strong> (&gt; ${simLimit} min limit).</span><span>She needs a faster speed!</span>`;
 
     simBowlsGrid.innerHTML = '';
     simBowlBadges = [];
@@ -580,7 +580,7 @@
 
       const head = document.createElement('div');
       head.className = 'bowl-card-head';
-      head.innerHTML = `<span class="bowl-title">Bowl ${idx + 1} (${bowlCount} gulab jaamuns)</span><span class="bowl-mins-badge pending">? mins</span>`;
+      head.innerHTML = `<span class="bowl-title">Pile ${idx + 1} (${bowlCount} bananas)</span><span class="bowl-mins-badge pending">? mins</span>`;
       const badge = head.querySelector('.bowl-mins-badge');
       card.appendChild(head);
 
@@ -727,7 +727,7 @@
     };
 
     // 1. Function signature
-    add('def min_eating_speed(bowls, m):', 1);
+    add('def min_eating_speed(piles, m):', 1);
 
     // 2 & 3. low, high as ? then values together
     if (step === 2) {
@@ -735,7 +735,7 @@
       add('    high = <span class="code-q">?</span>', 2);
     } else if (step >= 3) {
       add('    low = 1', 3);
-      add('    high = max(bowls)', 3);
+      add('    high = max(piles)', 3);
     }
 
     // 4 & 5. while ?? then while low < high:
@@ -759,11 +759,11 @@
 
     // 9 & 10. loop and time_taken += ?? then ceil
     if (step >= 9) {
-      add('        for b in bowls:', 9);
+      add('        for p in piles:', 9);
       if (step === 9) {
         add('            time_taken += <span class="code-q">??</span>', 9);
       } else {
-        add('            time_taken += math.ceil(b / mid)', 10);
+        add('            time_taken += math.ceil(p / mid)', 10);
       }
     }
 
@@ -807,7 +807,7 @@
     s10Tc1?.classList.toggle('is-visible', s10Revealed >= 19);
     s10Tc2?.classList.toggle('is-visible', s10Revealed >= 20);
     if (s10TimeVal) {
-      const nextText = s10Revealed >= 21 ? 'O(n log(max(bowls)))' : 'O(???)';
+      const nextText = s10Revealed >= 21 ? 'O(n log(max(piles)))' : 'O(???)';
       if (s10TimeVal.textContent !== nextText) {
         s10TimeVal.textContent = nextText;
         s10TimeVal.classList.remove('pop');
