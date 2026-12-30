@@ -1120,7 +1120,20 @@ h3 {
   margin-top: 24px;
 }
 
-/* Slide 8 Interactive Halving Walkthrough */
+/* Slide 9 Interactive Halving Walkthrough */
+.s9-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.s9-case-pill {
+  font-size: 1.05rem;
+  padding: 6px 14px;
+}
+
 .s8-vars-bar {
   display: flex;
   flex-wrap: wrap;
