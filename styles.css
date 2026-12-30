@@ -842,6 +842,8 @@ h3 {
   color: #853308;
   padding: 2px 8px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .bowl-mins-badge.pending {

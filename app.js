@@ -596,7 +596,7 @@
 
           const row = document.createElement('div');
           row.className = 'minute-row reveal-sim sim-step-item';
-          row.innerHTML = `<span class="min-tag">Minute ${m + 1}</span><span class="count-pill">${eaten}</span>`;
+          row.innerHTML = `<span class="min-tag">Minute ${runningMinute + m}</span><span class="count-pill">${eaten}</span>`;
           chunks.appendChild(row);
           stepCursor++;
         }
