@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simran &amp; The Gulab Jaamun Feast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=35" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Teaching Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <circle cx="11" cy="14" r="5" fill="#7C2D12"/>
+            <circle cx="9.5" cy="12.5" r="1.4" fill="#D97706" opacity="0.65"/>
+            <circle cx="21" cy="14" r="5" fill="#7C2D12"/>
+            <circle cx="19.5" cy="12.5" r="1.4" fill="#D97706" opacity="0.65"/>
+            <circle cx="16" cy="9.5" r="5" fill="#92400E"/>
+            <circle cx="14.5" cy="8" r="1.4" fill="#F59E0B" opacity="0.7"/>
+            <ellipse cx="16" cy="5.5" rx="2" ry="1" fill="#65A30D"/>
+            <path d="M4 15 Q16 29 28 15 Z" fill="#FFFBEB" stroke="#92400E" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">Simran &amp; Gulab Jaamun</span>
+        <span class="brand-tag">Interactive Lesson</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="slide-menu-btn" class="icon-btn" type="button" title="Jump to slide (G)">
+          <span class="btn-label">Slides</span>
+          <span id="slide-counter" class="slide-counter">1 / 12</span>
+        </button>
+        <button id="fullscreen-btn" class="icon-btn" type="button" title="Toggle Fullscreen (F)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+          <span class="btn-label">Present</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Slide Overview Drawer -->
+    <aside id="slide-drawer" class="slide-drawer hidden" aria-label="Slide navigation menu">
+      <div class="drawer-header">
+        <h3>Lesson Outline</h3>
+        <button id="close-drawer-btn" class="close-btn" type="button" aria-label="Close outline">&times;</button>
+      </div>
+      <ol id="drawer-list" class="drawer-list"></ol>
+    </aside>
+
+    <!-- Main Slide Stage -->
+    <main id="deck" class="deck" aria-live="polite">
+
+      <!-- SLIDE 1: TITLE & STORY -->
+      <section class="slide active" data-title="The Gulab Jaamun Feast">
+        <div class="slide-inner hero-grid">
+          <div class="hero-copy">
+            <h1>Simran &amp; The Gulab Jaamun Feast</h1>
+            <p class="lead">
+              Simran <em>loves</em> warm, syrupy gulab jaamuns. On the kitchen counter sit several bowls, each filled with gulab jaamuns.
+            </p>
+            <p class="lead-sub">
+              Her family will be back in <strong><code>m</code> minutes</strong>! Simran wants to eat every single gulab jaamun before they arrive—at the <strong>slowest, most peaceful speed <code>k</code></strong> (gulab jaamuns per minute) possible so she can savor every bite.
+            </p>
+          </div>
+
+          <div class="hero-visual">
+            <div class="illustration-card">
+              <!-- Custom SVG: Simran & bowls of gulab jaamuns -->
+              <svg viewBox="0 0 420 340" class="hero-svg" role="img" aria-label="Illustration of Simran smiling near bowls of gulab jaamun">
+                <defs>
+                  <radialGradient id="syrupGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="jamunGrad" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#C26A2B"/>
+                    <stop offset="55%" stop-color="#8B3A14"/>
+                    <stop offset="100%" stop-color="#581D07"/>
+                  </radialGradient>
+                  <linearGradient id="bowlGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFBEB"/>
+                    <stop offset="100%" stop-color="#FDE68A"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Warm background aura -->
+                <circle cx="210" cy="165" r="150" fill="url(#syrupGlow)" />
+
+                <!-- Timer badge -->
+                <g transform="translate(278, 28)">
+                  <rect x="0" y="0" width="116" height="44" rx="22" fill="#FFF" stroke="#D97706" stroke-width="2.5"/>
+                  <circle cx="24" cy="22" r="11" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                  <path d="M24 16v6l4 2" stroke="#92400E" stroke-width="2" stroke-linecap="round" fill="none"/>
+                  <text x="43" y="27" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#78350F">m mins</text>
+                </g>
+
+                <!-- Simran character (stylized friendly portrait) -->
+                <g transform="translate(105, 42)">
+                  <!-- Hair back -->
+                  <path d="M55 48 C30 58, 22 108, 30 142 C40 155, 55 155, 65 142 L145 142 C155 155, 170 155, 180 142 C188 108, 180 58, 155 48 Z" fill="#2A1810"/>
+                  <!-- Shoulders / Kurta -->
+                  <path d="M46 196 C46 154, 72 138, 105 138 C138 138, 164 154, 164 196 Z" fill="#BE185D"/>
+                  <path d="M88 138 L105 162 L122 138" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+                  <!-- Neck -->
+                  <rect x="93" y="118" width="24" height="26" rx="10" fill="#E6A87C"/>
+                  <!-- Head -->
+                  <circle cx="105" cy="82" r="46" fill="#F0B88E"/>
+                  <!-- Hair bangs & part -->
+                  <path d="M58 76 C60 40, 92 30, 108 32 C136 34, 152 52, 152 78 C142 58, 125 52, 105 56 C86 52, 68 60, 58 76 Z" fill="#2A1810"/>
+                  <!-- Bindi -->
+                  <circle cx="105" cy="67" r="2.6" fill="#BE123C"/>
+                  <!-- Eyes -->
+                  <circle cx="88" cy="82" r="4" fill="#2A1810"/>
+                  <circle cx="122" cy="82" r="4" fill="#2A1810"/>
+                  <circle cx="89.5" cy="80.5" r="1.3" fill="#FFF"/>
+                  <circle cx="123.5" cy="80.5" r="1.3" fill="#FFF"/>
+                  <!-- Rosy cheeks -->
+                  <ellipse cx="77" cy="92" rx="7" ry="4" fill="#F43F5E" opacity="0.28"/>
+                  <ellipse cx="133" cy="92" rx="7" ry="4" fill="#F43F5E" opacity="0.28"/>
+                  <!-- Happy smile -->
+                  <path d="M92 98 Q105 110 118 98" stroke="#7C2D12" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <!-- Sparkles -->
+                  <path d="M170 48 L173 56 L181 59 L173 62 L170 70 L167 62 L159 59 L167 56 Z" fill="#F59E0B"/>
+                </g>
+
+                <!-- Table surface -->
+                <rect x="26" y="238" width="368" height="16" rx="8" fill="#D97706" opacity="0.25"/>
+
+                <!-- Bowl 1 (3 gulab jaamuns) -->
+                <g transform="translate(46, 200)">
+                  <circle cx="24" cy="14" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="44" cy="14" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="34" cy="4" r="11" fill="url(#jamunGrad)"/>
+                  <!-- Pistachio flecks -->
+                  <ellipse cx="33" cy="-2" rx="3" ry="1.6" fill="#65A30D"/>
+                  <path d="M6 16 Q34 52 62 16 Z" fill="url(#bowlGrad)" stroke="#B45309" stroke-width="2.5"/>
+                  <text x="34" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#78350F">3</text>
+                </g>
+
+                <!-- Bowl 2 (6 gulab jaamuns) -->
+                <g transform="translate(132, 196)">
+                  <circle cx="20" cy="18" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="40" cy="18" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="60" cy="18" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="29" cy="6" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="49" cy="6" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="39" cy="-4" r="11" fill="url(#jamunGrad)"/>
+                  <ellipse cx="38" cy="-10" rx="3" ry="1.6" fill="#65A30D"/>
+                  <path d="M6 20 Q40 58 74 20 Z" fill="url(#bowlGrad)" stroke="#B45309" stroke-width="2.5"/>
+                  <text x="40" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#78350F">6</text>
+                </g>
+
+                <!-- Bowl 3 (7 gulab jaamuns) -->
+                <g transform="translate(226, 196)">
+                  <circle cx="20" cy="18" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="40" cy="18" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="60" cy="18" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="28" cy="6" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="48" cy="6" r="11" fill="url(#jamunGrad)"/>
+                  <circle cx="38" cy="-5" r="11" fill="url(#jamunGrad)"/>
+                  <ellipse cx="38" cy="-11" rx="3" ry="1.6" fill="#65A30D"/>
+                  <path d="M6 20 Q40 58 74 20 Z" fill="url(#bowlGrad)" stroke="#B45309" stroke-width="2.5"/>
+                  <text x="40" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#78350F">7</text>
+                </g>
+
+                <!-- Bowl 4 (11 gulab jaamuns) -->
+                <g transform="translate(316, 192)">
+                  <circle cx="18" cy="22" r="10.5" fill="url(#jamunGrad)"/>
+                  <circle cx="38" cy="22" r="10.5" fill="url(#jamunGrad)"/>
+                  <circle cx="58" cy="22" r="10.5" fill="url(#jamunGrad)"/>
+                  <circle cx="25" cy="10" r="10.5" fill="url(#jamunGrad)"/>
+                  <circle cx="46" cy="10" r="10.5" fill="url(#jamunGrad)"/>
+                  <circle cx="35" cy="-1" r="10.5" fill="url(#jamunGrad)"/>
+                  <ellipse cx="35" cy="-7" rx="3" ry="1.6" fill="#65A30D"/>
+                  <path d="M4 24 Q38 62 72 24 Z" fill="url(#bowlGrad)" stroke="#B45309" stroke-width="2.5"/>
+                  <text x="38" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#78350F">11</text>
+                </g>
+              </svg>
+              <div class="caption-strip">
+                <span>Example: <code>bowls = [3, 6, 7, 11]</code></span>
+                <span>Time limit: <code>m = 8 minutes</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: PROBLEM SETUP & OBJECTIVE -->
+      <section class="slide" data-title="The Setup & Objective">
+        <div class="slide-inner single-slide-inner">
+          <div class="slide-header">
+            <h2>The Setup &amp; Objective</h2>
+          </div>
+
+          <div class="card setup-card">
+            <ul class="rule-list setup-list">
+              <li>
+                <span class="rule-num">1</span>
+                <div>
+                  <strong><code>bowls[i]</code></strong>: Number of gulab jaamuns in the <em>i</em>-th bowl.
+                </div>
+              </li>
+              <li>
+                <span class="rule-num">2</span>
+                <div>
+                  <strong><code>m</code> minutes</strong>: Total minutes Simran has before everyone returns.
+                </div>
+              </li>
+              <li>
+                <span class="rule-num">3</span>
+                <div>
+                  <strong>Speed <code>k</code></strong>: Gulab jaamuns Simran eats <em>per minute</em> (must be a positive integer).
+                </div>
+              </li>
+              <li>
+                <span class="rule-num">4</span>
+                <div>
+                  <strong>Goal</strong>: Find the <strong>minimum integer <code>k</code></strong> so Simran finishes all bowls within <code>m</code> minutes.
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: ONE BOWL PER MINUTE RULE -->
+      <section class="slide" data-title="One Bowl Per Minute">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>One Bowl Per Minute</h2>
+          </div>
+
+          <div class="two-col">
+            <div class="card highlight-card rule-card-lg">
+              <h3>The Rule</h3>
+              <p>In any <strong>single minute</strong>, Simran picks <strong>one bowl</strong> and eats up to <code>k</code> gulab jaamuns from it.</p>
+              <div class="callout-box">
+                <strong>What if a bowl has fewer than <code>k</code> left?</strong>
+                <p>She finishes that bowl and <em>enjoys the syrup for the rest of that minute</em>—she does <strong>not</strong> start another bowl until the next minute!</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Examples</h3>
+              <div class="example-timeline" id="s3-timeline">
+                <div class="ex-heading reveal-step">
+                  <span>Example 1: <code>bowls = [1, 2]</code>, Speed <code>k = 4</code></span>
+                </div>
+                <div class="timeline-step paused reveal-step">
+                  <span class="timeline-min">Minute 1</span>
+                  <span>Bowl 1: eats <strong>1</strong> &amp; waits (cannot touch Bowl 2!)</span>
+                </div>
+                <div class="timeline-step reveal-step">
+                  <span class="timeline-min">Minute 2</span>
+                  <span>Bowl 2: eats <strong>2</strong> &rarr; <strong>2 minutes total</strong></span>
+                </div>
+
+                <div class="ex-heading ex-gap reveal-step">
+                  <span>Example 2: <code>bowls = [4, 5]</code>, Speed <code>k = 3</code></span>
+                </div>
+                <div class="timeline-step reveal-step">
+                  <span class="timeline-min">Minute 1</span>
+                  <span>Bowl 1: eats <strong>3</strong> (1 left)</span>
+                </div>
+                <div class="timeline-step paused reveal-step">
+                  <span class="timeline-min">Minute 2</span>
+                  <span>Bowl 1: finishes last <strong>1</strong> &amp; waits</span>
+                </div>
+                <div class="timeline-step reveal-step">
+                  <span class="timeline-min">Minute 3</span>
+                  <span>Bowl 2: eats <strong>3</strong> (2 left)</span>
+                </div>
+                <div class="timeline-step reveal-step">
+                  <span class="timeline-min">Minute 4</span>
+                  <span>Bowl 2: finishes last <strong>2</strong> &rarr; <strong>4 minutes total</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTERACTIVE SIMULATOR -->
+      <section class="slide" data-title="Try a Speed k (Interactive)">
+        <div class="slide-inner">
+          <div class="slide-header compact">
+            <h2>Simulate Simran&rsquo;s Speed <code>k</code></h2>
+          </div>
+
+          <div class="sim-controls-bar">
+            <div class="control-group">
+              <span class="control-label">Example:</span>
+              <span class="chip active" style="cursor: default;">bowls = [3, 6, 7, 11], m = 8 minutes</span>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Mode:</span>
+              <div class="mode-slider" id="sim-mode-toggle" role="group" aria-label="Simulator display mode">
+                <span class="mode-thumb" aria-hidden="true"></span>
+                <button type="button" class="mode-opt active" data-mode="minutes">1. Per Minute</button>
+                <button type="button" class="mode-opt" data-mode="bowls">2. Per Bowl</button>
+              </div>
+            </div>
+
+            <div class="control-group speed-stepper">
+              <span class="control-label">Speed <code>k</code> (jaamuns/min):</span>
+              <div class="stepper">
+                <button type="button" id="k-minus" class="step-btn" aria-label="Decrease k">&minus;</button>
+                <span id="k-value" class="step-val">3</span>
+                <button type="button" id="k-plus" class="step-btn" aria-label="Increase k">+</button>
+              </div>
+              <button type="button" id="sim-reveal-all" class="btn-secondary">Reveal All</button>
+            </div>
+          </div>
+
+          <div id="sim-bowls-grid" class="bowls-sim-grid">
+            <!-- Populated by JS: each bowl shows visual gulab jaamuns grouped by minute -->
+          </div>
+
+          <div class="sim-footer-summary" id="sim-summary">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="sim-verdict" class="verdict-banner">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: TIME TAKEN AT SPEED K -->
+      <section class="slide" data-title="Total Time at Speed k">
+        <div class="slide-inner single-slide-inner">
+          <div class="slide-header">
+            <h2>How Do We Calculate Total Time at Speed <code>k</code>?</h2>
+          </div>
+
+          <div class="card setup-card" id="s5-calc-card">
+            <h3>From One Bowl to All Bowls</h3>
+
+            <div class="calc-steps">
+              <div id="s5c-step-1" class="calc-row slide-reveal-item">
+                <span class="calc-tag one">1 Bowl</span>
+                <div class="bound-copy">
+                  <div>
+                    For a bowl of <code>b</code> gulab jaamuns:
+                    <code>time = </code><code id="s5c-bowl-formula" class="comp-badge">??</code>
+                  </div>
+                  <div class="bound-subline">Remember: <code>7 / 3 = 2.33 &rarr; 3</code> (leftover time doesn&rsquo;t carry over).</div>
+                </div>
+              </div>
+
+              <div id="s5c-step-2" class="calc-row all-row slide-reveal-item">
+                <span class="calc-tag all">All Bowls</span>
+                <div class="bound-copy">
+                  <div><code>total_time(k) = ceil(b<sub>1</sub> / k) + ceil(b<sub>2</sub> / k) + &hellip; + ceil(b<sub>n</sub> / k)</code></div>
+                </div>
+              </div>
+
+              <div id="s5c-step-3" class="calc-row cost-row slide-reveal-item">
+                <span class="calc-tag cost">Cost</span>
+                <div class="bound-copy">
+                  <div>
+                    Time to check <strong>one</strong> speed <code>k</code>:
+                    <code id="s5c-cost-val" class="comp-badge">O(??)</code>
+                  </div>
+                  <div id="s5c-cost-note" class="bound-subline slide-reveal-item">Just one pass through all <code>n</code> bowls!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: BOUND THE SEARCH SPACE -->
+      <section class="slide" data-title="Search Range [low, high]">
+        <div class="slide-inner single-slide-inner">
+          <div class="slide-header">
+            <h2>What Speeds Could <code>k</code> Possibly Be?</h2>
+          </div>
+
+          <div class="card setup-card bound-card-lg" data-reveal-group data-extra-steps="2">
+            <div class="bound-card-head">
+              <h3>Finding the Search Range <code>[low, high]</code></h3>
+              <code class="bound-bowls-pill">bowls = [3, 6, 7, 11]</code>
+            </div>
+            <div class="bound-item slide-reveal-item">
+              <span class="bound-badge low">low = 1</span>
+              <div class="bound-copy">
+                <div><strong>Slowest possible speed:</strong> Eating <code>1</code> gulab jaamun per minute.</div>
+                <div class="bound-subline slide-reveal-item">0 would mean never finishing!</div>
+              </div>
+            </div>
+            <div class="bound-item slide-reveal-item">
+              <span class="bound-badge high">high = max(bowls)</span>
+              <div class="bound-copy">
+                <div><strong>Fastest useful speed:</strong> If <code>k = max(bowls)</code>, every single bowl finishes in exactly <code>1</code> minute.</div>
+                <div class="bound-subline slide-reveal-item">Going faster than <code>max(bowls)</code> cannot reduce total minutes any further!</div>
+              </div>
+            </div>
+            <div class="callout-box small-mt slide-reveal-item">
+              For <code>bowls = [3, 6, 7, 11]</code>, the answer <strong>must</strong> lie in <code id="s5-range-badge" class="range-badge">[?, ?]</code>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CHOOSING A SEARCH STRATEGY -->
+      <section class="slide" data-title="Searching [1, max(bowls)]">
+        <div class="slide-inner single-slide-inner">
+          <div class="slide-header">
+            <h2>How Should We Search <code>[1, max(bowls)]</code>?</h2>
+          </div>
+
+          <div class="card setup-card complexity-card-lg" id="s6-card">
+            <h3>Checking Speeds: One by One</h3>
+            <p id="s6-intro" class="lead-card-text slide-reveal-item">We know the answer lies somewhere in <code>[1, max(bowls)]</code>. What happens if we check speeds one by one (<code>k = 1, 2, 3, ...</code>)?</p>
+            <div class="complexity-compare">
+              <div id="s6-linear-block" class="reveal-block slide-reveal-item">
+                <div class="comp-row bad">
+                  <span class="comp-label">Checking One by One (Linear)</span>
+                  <code id="s6-linear-comp" class="comp-badge">O(???)</code>
+                </div>
+                <p id="s6-tle-1" class="muted-note slide-reveal-item">If the largest bowl has <strong>10<sup>9</sup></strong> gulab jaamuns, it will fail &mdash; doesn&rsquo;t matter what <code>n</code> is.</p>
+                <p id="s6-tle-2" class="muted-note slide-reveal-item">Total operations will be <strong> 10<sup>9</sup> * n</strong>, and since operations exceed <strong>10<sup>8</sup></strong>, it will give <strong>TLE</strong>!</p>
+              </div>
+            </div>
+          </div>
+
+          <p id="s6-can-we-do-better" class="can-we-do-better slide-reveal-item">Can We Do Better?</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: MONOTONICITY INSIGHT -->
+      <section class="slide" data-title="Spotting the Pattern">
+        <div class="slide-inner" data-reveal-group>
+          <div class="slide-header compact">
+            <h2>What Pattern Do All Speeds Follow?</h2>
+          </div>
+
+          <p class="slide-intro">
+            Notice the pattern for <code>bowls = [3, 6, 7, 11]</code>, <code>m = 8 minutes</code>:
+            <br>
+            <strong>As speed <code>k</code> increases, total minutes never increases.</strong>
+          </p>
+
+          <div class="card chart-card slide-reveal-item">
+            <div class="chart-header">
+              <span>Minutes Required for Each Speed <code>k = 1 .. 11</code></span>
+              <span class="legend">
+                <span class="leg-item"><i class="dot bad"></i> &gt; 8 mins (Invalid)</span>
+                <span class="leg-item"><i class="dot good"></i> &le; 8 mins (Valid)</span>
+                <span class="leg-item"><i class="dot best"></i> Minimum Valid <code>k = 4</code></span>
+              </span>
+            </div>
+            <div id="monotonic-chart" class="monotonic-chart">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: SO WHAT ARE WE GONNA DO? -->
+      <section class="slide" data-title="So What Are We Gonna Do?">
+        <div class="slide-inner single-slide-inner">
+          <div class="slide-header compact">
+            <h2>So what are we gonna do?</h2>
+          </div>
+
+          <div class="card setup-card" id="s8-card">
+            <div id="s8-vars" class="s8-vars-bar"></div>
+            <div id="s8-mini-line" class="mini-range-line" aria-label="Search range 1 to 11"></div>
+            <div id="s8-narration" class="s8-narration"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: SECOND TESTCASE PRACTICE TRACE -->
+      <section class="slide" data-title="Practice: [30, 11, 23, 4, 20]">
+        <div class="slide-inner">
+          <div class="slide-header compact">
+            <h2><code>bowls = [30, 11, 23, 4, 20]</code>, <code>m = 6</code></h2>
+          </div>
+
+          <div class="card setup-card" id="s9-card">
+            <div id="s9-vars" class="s8-vars-bar"></div>
+            <div id="s9-mini-line" class="mini-range-line compact-grid" aria-label="Search range 1 to 30"></div>
+            <div id="s9-narration" class="s8-narration"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: CODE & COMPLEXITY (STEP-BY-STEP PYTHON) -->
+      <section class="slide" data-title="Code & Complexity">
+        <div class="slide-inner">
+          <div class="slide-header compact">
+            <h2>Let&rsquo;s Write the Code Step by Step</h2>
+          </div>
+
+          <div class="code-layout" id="s10-card">
+            <div class="card code-card">
+              <div class="code-tabs">
+                <span class="tab-btn active" style="cursor: default;">Python</span>
+              </div>
+              <div class="code-block" id="code-lines" aria-live="polite"></div>
+            </div>
+
+            <div class="complexity-stack">
+              <div id="s10-time-card" class="card metric-card slide-reveal-item">
+                <div class="metric-label">Time Complexity</div>
+                <div id="s10-time-val" class="metric-value comp-badge">O(???)</div>
+                <div class="tc-steps">
+                  <div id="s10-tc-1" class="tc-step-item slide-reveal-item">
+                    Halving <code>[1, max(bowls)]</code> &rarr; <code>O(log(max(bowls)))</code> steps
+                  </div>
+                  <div id="s10-tc-2" class="tc-step-item slide-reveal-item">
+                    Looping all bowls each step &rarr; <code>O(n)</code> per step
+                  </div>
+                </div>
+              </div>
+
+              <div id="s10-space-card" class="card metric-card slide-reveal-item">
+                <div class="metric-label">Space Complexity</div>
+                <div class="metric-value">O(1)</div>
+                <p>Only a few variables (<code>low</code>, <code>high</code>, <code>mid</code>, <code>time_taken</code>) &mdash; no extra arrays.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CLASSROOM QUIZ -->
+      <section class="slide" data-title="Quick Classroom Quiz">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <h2>Quick Check for the Class</h2>
+          </div>
+
+          <div class="quiz-grid">
+            <div class="card quiz-card">
+              <div class="quiz-q">
+                <span class="q-badge">Q1</span>
+                <p>Suppose <code>bowls = [30, 11, 23, 4, 20]</code> and Simran has <code>m = 5</code> minutes. What is the minimum speed <code>k</code>?</p>
+              </div>
+              <button type="button" class="reveal-btn" data-target="ans-1">Reveal Answer</button>
+              <div id="ans-1" class="quiz-ans hidden">
+                <strong><code>k = 30</code> gulab jaamuns/min!</strong> Because there are 5 bowls and only 5 minutes, Simran must finish <em>each</em> bowl in 1 minute, so she must eat as fast as the largest bowl (<code>30</code>).
+              </div>
+            </div>
+
+            <div class="card quiz-card">
+              <div class="quiz-q">
+                <span class="q-badge">Q2</span>
+                <p>With <code>bowls = [3, 6, 7, 11]</code> and speed <code>k = 5</code>, how many minutes does Simran take?</p>
+              </div>
+              <button type="button" class="reveal-btn" data-target="ans-2">Reveal Answer</button>
+              <div id="ans-2" class="quiz-ans hidden">
+                <strong>8 minutes!</strong> <code>&lceil;3/5&rceil; + &lceil;6/5&rceil; + &lceil;7/5&rceil; + &lceil;11/5&rceil; = 1 + 2 + 2 + 3 = 8</code>. Notice both <code>k = 4</code> and <code>k = 5</code> take 8 minutes, so the minimum valid speed is <code>4</code>!
+              </div>
+            </div>
+
+            <div class="card quiz-card">
+              <div class="quiz-q">
+                <span class="q-badge">Q3</span>
+                <p>If <code>bowls = [1000000000]</code> and <code>m = 2</code> minutes, what is the minimum speed <code>k</code>?</p>
+              </div>
+              <button type="button" class="reveal-btn" data-target="ans-3">Reveal Answer</button>
+              <div id="ans-3" class="quiz-ans hidden">
+                <strong><code>k = 500,000,000</code>!</strong> One bowl of 1 billion split across 2 minutes needs 500 million per minute. Halving the range finds this in ~30 iterations!
+              </div>
+            </div>
+          </div>
+
+          <div class="closing-banner">
+            <span>Great job teaching Simran&rsquo;s Gulab Jaamun problem!</span>
+            <button type="button" id="restart-btn" class="btn-secondary">&larr; Back to Slide 1</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="bottom-bar">
+      <button id="prev-btn" class="nav-btn" type="button" aria-label="Previous slide">
+        <span aria-hidden="true">&larr;</span> Previous
+      </button>
+
+      <div id="progress-dots" class="progress-dots" role="tablist" aria-label="Slide progress">
+        <!-- Populated by JS -->
+      </div>
+
+      <button id="next-btn" class="nav-btn primary" type="button" aria-label="Next slide">
+        Next <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="app.js?v=35"></script>
+</body>
+</html>
